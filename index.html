@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Argyll Sinclair — Caderno de Campo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=Lora:ital,wght@0,400;0,500;1,400&family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --paper:      #e8dfc8;
+      --paper-dark: #d4c9a8;
+      --paper-edge: #c4b48a;
+      --ink:        #2b1f0e;
+      --ink-faded:  #5a4a2f;
+      --ink-dim:    #8a7a5a;
+      --rust:       #b84a1a;
+      --rust-dark:  #7a2e0a;
+      --stain:      rgba(139,90,43,.13);
+      --red-mark:   #8b1a1a;
+      --radius:     2px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: #1a1208;
+      background-image:
+        radial-gradient(ellipse 120% 80% at 50% 0%, #2d1e0a 0%, #1a1208 60%);
+      font-family: 'Lora', Georgia, serif;
+      color: var(--ink);
+      min-height: 100vh;
+      padding: 2rem 1rem 4rem;
+    }
+
+    /* ── GRAIN OVERLAY ── */
+    body::after {
+      content: '';
+      position: fixed; inset: 0; z-index: 999;
+      pointer-events: none;
+      opacity: .03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 128px;
+    }
+
+    /* ── JOURNAL WRAPPER ── */
+    .journal {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--paper);
+      box-shadow:
+        0 0 0 1px var(--paper-edge),
+        4px 4px 0 2px #0e0a04,
+        8px 8px 30px rgba(0,0,0,.7),
+        0 0 80px rgba(0,0,0,.4);
+      position: relative;
+      border-radius: 1px;
+    }
+
+    /* Spine shadow */
+    .journal::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 28px;
+      background: linear-gradient(90deg, rgba(0,0,0,.18) 0%, transparent 100%);
+      z-index: 2;
+      pointer-events: none;
+      border-radius: 1px 0 0 1px;
+    }
+
+    /* Paper texture lines */
+    .journal::after {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: repeating-linear-gradient(
+        180deg,
+        transparent 0px,
+        transparent 27px,
+        rgba(139,110,60,.09) 27px,
+        rgba(139,110,60,.09) 28px
+      );
+      pointer-events: none; z-index: 1;
+      border-radius: 1px;
+    }
+
+    /* ── COVER / HEADER ── */
+    .cover {
+      padding: 3rem 3.5rem 2.5rem 4rem;
+      border-bottom: 2px solid var(--paper-edge);
+      position: relative; z-index: 3;
+      background: linear-gradient(180deg, var(--paper-dark) 0%, var(--paper) 100%);
+    }
+
+    .cover-label {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: .68rem;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      color: var(--ink-dim);
+      margin-bottom: .5rem;
+    }
+
+    .cover-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(2.2rem, 6vw, 3.6rem);
+      line-height: 1.05;
+      color: var(--ink);
+      letter-spacing: .01em;
+    }
+
+    .cover-name {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.4rem, 4vw, 2rem);
+      color: var(--rust);
+      margin-top: .3rem;
+      letter-spacing: .02em;
+    }
+
+    .cover-sub {
+      font-style: italic;
+      font-size: .95rem;
+      color: var(--ink-faded);
+      margin-top: 1rem;
+      max-width: 420px;
+      line-height: 1.5;
+    }
+
+    .cover-ornament {
+      margin-top: 1.2rem;
+      color: var(--ink-dim);
+      font-size: 1.1rem;
+      letter-spacing: .4em;
+    }
+
+    /* Ink stain decoration */
+    .stain-1, .stain-2 {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .stain-1 {
+      width: 120px; height: 80px;
+      top: 1.5rem; right: 3rem;
+      background: radial-gradient(ellipse, rgba(139,90,43,.08) 0%, transparent 70%);
+      transform: rotate(-20deg);
+    }
+    .stain-2 {
+      width: 60px; height: 40px;
+      bottom: 1rem; right: 6rem;
+      background: radial-gradient(ellipse, rgba(139,90,43,.1) 0%, transparent 70%);
+      transform: rotate(15deg);
+    }
+
+    /* ── NAV TABS ── */
+    .nav-tabs {
+      display: flex;
+      border-bottom: 1px solid var(--paper-edge);
+      background: var(--paper-dark);
+      position: relative; z-index: 3;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-tabs::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: .72rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--ink-dim);
+      background: none;
+      border: none;
+      border-right: 1px solid var(--paper-edge);
+      padding: .85rem 1.6rem;
+      cursor: pointer;
+      transition: all .2s;
+      white-space: nowrap;
+      position: relative;
+    }
+    .tab-btn:first-child { border-left: none; }
+    .tab-btn::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+      background: var(--rust);
+      transform: scaleX(0);
+      transition: transform .25s;
+    }
+    .tab-btn:hover { color: var(--ink); background: rgba(0,0,0,.03); }
+    .tab-btn.active { color: var(--ink); }
+    .tab-btn.active::after { transform: scaleX(1); }
+
+    /* ── CONTENT AREA ── */
+    .content {
+      padding: 2.5rem 3.5rem 3rem 4rem;
+      position: relative; z-index: 3;
+      min-height: 400px;
+    }
+
+    .section { display: none; }
+    .section.active { display: block; animation: fadeIn .3s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; } }
+
+    .section-heading {
+      display: flex; align-items: baseline; gap: 1rem;
+      margin-bottom: 1.8rem;
+      padding-bottom: .7rem;
+      border-bottom: 1px solid var(--paper-edge);
+    }
+    .section-heading h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.9rem;
+      color: var(--ink);
+    }
+    .section-heading .count {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: .72rem;
+      color: var(--ink-dim);
+      letter-spacing: .1em;
+    }
+
+    /* ── ENTRY CARDS ── */
+    .entries { display: flex; flex-direction: column; gap: 1px; }
+
+    .entry {
+      padding: 1.1rem 0;
+      border-bottom: 1px dashed var(--paper-edge);
+      cursor: pointer;
+      display: flex; gap: 1.2rem; align-items: flex-start;
+      transition: background .15s;
+      margin: 0 -.5rem;
+      padding-left: .5rem; padding-right: .5rem;
+      border-radius: 1px;
+    }
+    .entry:last-child { border-bottom: none; }
+    .entry:hover { background: rgba(0,0,0,.03); }
+
+    .entry-thumb {
+      width: 56px; height: 56px; flex-shrink: 0;
+      border: 1px solid var(--paper-edge);
+      background: var(--paper-dark);
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+    .entry-thumb::after {
+      content: '';
+      position: absolute; inset: 0;
+      box-shadow: inset 0 0 8px rgba(0,0,0,.15);
+    }
+    .entry-thumb img { width: 100%; height: 100%; object-fit: cover; filter: sepia(.4); }
+    .entry-thumb-empty {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: .6rem; color: var(--ink-dim);
+      text-align: center; line-height: 1.3;
+    }
+
+    .entry-info { flex: 1; min-width: 0; }
+    .entry-title {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 1rem;
+      color: var(--ink);
+      margin-bottom: .25rem;
+    }
+    .entry-preview {
+      font-style: italic;
+      font-size: .88rem;
+      color: var(--ink-faded);
+      line-height: 1.5;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+
+    .entry-mark {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: .62rem;
+      letter-spacing: .08em;
+      color: var(--rust);
+      border: 1px solid var(--rust);
+      padding: .1rem .4rem;
+      flex-shrink: 0;
+      align-self: center;
+      opacity: .7;
+    }
+
+    .empty-note {
+      font-style: italic;
+      color: var(--ink-dim);
+      font-size: .95rem;
+      padding: 1.5rem 0;
+      text-align: center;
+    }
+
+    /* ── LOADING ── */
+    .loading-note {
+      font-style: italic; color: var(--ink-dim);
+      text-align: center; padding: 2rem;
+      font-size: .95rem;
+    }
+
+    /* ── MODAL ── */
+    .modal-overlay {
+      position: fixed; inset: 0; z-index: 1000;
+      background: rgba(10,7,2,.82);
+      backdrop-filter: blur(3px);
+      display: none; align-items: center; justify-content: center;
+      padding: 1rem;
+    }
+    .modal-overlay.active { display: flex; }
+
+    .modal-page {
+      background: var(--paper);
+      max-width: 640px; width: 100%;
+      max-height: 88vh; overflow-y: auto;
+      box-shadow: 0 20px 60px rgba(0,0,0,.7), 0 0 0 1px var(--paper-edge);
+      position: relative;
+      animation: pageOpen .3s ease;
+      padding: 2.5rem 2.8rem;
+    }
+    @keyframes pageOpen {
+      from { opacity: 0; transform: scale(.95) translateY(12px); }
+      to   { opacity: 1; transform: none; }
+    }
+
+    /* page corner fold */
+    .modal-page::before {
+      content: '';
+      position: absolute; top: 0; right: 0;
+      width: 0; height: 0;
+      border-style: solid;
+      border-width: 0 28px 28px 0;
+      border-color: transparent var(--paper-dark) transparent transparent;
+      filter: drop-shadow(-2px 2px 2px rgba(0,0,0,.15));
+    }
+
+    /* lined paper in modal */
+    .modal-page::after {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: repeating-linear-gradient(
+        180deg, transparent 0, transparent 27px,
+        rgba(139,110,60,.08) 27px, rgba(139,110,60,.08) 28px
+      );
+      pointer-events: none;
+    }
+
+    .modal-label {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: .62rem; letter-spacing: .2em;
+      text-transform: uppercase; color: var(--rust);
+      margin-bottom: .6rem;
+      position: relative; z-index: 2;
+    }
+    .modal-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 2rem; color: var(--ink);
+      line-height: 1.1; margin-bottom: 1.2rem;
+      position: relative; z-index: 2;
+    }
+    .modal-img {
+      width: 100%; max-height: 240px; object-fit: cover;
+      margin-bottom: 1.2rem; display: none;
+      filter: sepia(.3) contrast(1.05);
+      border: 1px solid var(--paper-edge);
+      position: relative; z-index: 2;
+    }
+    .modal-body {
+      font-size: 1rem; line-height: 1.85;
+      color: var(--ink-faded); white-space: pre-wrap;
+      font-style: italic;
+      position: relative; z-index: 2;
+    }
+    .modal-close {
+      position: absolute; top: 1rem; right: 1.4rem;
+      background: none; border: none;
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: .7rem; letter-spacing: .15em;
+      color: var(--ink-dim); cursor: pointer;
+      text-transform: uppercase; z-index: 3;
+      transition: color .2s;
+    }
+    .modal-close:hover { color: var(--rust); }
+
+    /* ── FOOTER ── */
+    .journal-footer {
+      padding: 1.2rem 4rem;
+      border-top: 1px solid var(--paper-edge);
+      background: var(--paper-dark);
+      position: relative; z-index: 3;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .journal-footer p {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: .62rem; letter-spacing: .15em;
+      color: var(--ink-dim); text-transform: uppercase;
+    }
+    .journal-footer .page-mark {
+      font-family: 'IM Fell English', serif;
+      font-style: italic; font-size: .8rem;
+      color: var(--ink-dim);
+    }
+
+    @media (max-width: 600px) {
+      .cover, .content { padding-left: 2rem; padding-right: 1.5rem; }
+      .journal-footer { padding: 1rem 2rem; }
+      .modal-page { padding: 1.8rem 1.5rem; }
+      .tab-btn { padding: .7rem 1rem; font-size: .65rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="journal">
+
+  <!-- COVER -->
+  <header class="cover">
+    <div class="stain-1"></div>
+    <div class="stain-2"></div>
+    <p class="cover-label">Caderno de Campo · Vol. I</p>
+    <h1 class="cover-title">Codex do Caçador</h1>
+    <p class="cover-name">Argyll Sinclair</p>
+    <p class="cover-sub">Registros de campo, artefatos recuperados, criaturas catalogadas e locais marcados. Não divulgar. Não perder.</p>
+    <p class="cover-ornament">— ✦ —</p>
+  </header>
+
+  <!-- TABS -->
+  <nav class="nav-tabs" id="nav-tabs">
+    <button class="tab-btn active" data-section="contatos">Contatos</button>
+    <button class="tab-btn" data-section="itens">Itens</button>
+    <button class="tab-btn" data-section="refugios">Refúgios</button>
+    <button class="tab-btn" data-section="bestiario">Bestiário</button>
+  </nav>
+
+  <!-- CONTENT -->
+  <main class="content" id="content">
+    <div class="loading-note">Abrindo registros…</div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="journal-footer">
+    <p>Uso exclusivo do portador</p>
+    <span class="page-mark">— classificado —</span>
+  </footer>
+
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal" onclick="closeIfOverlay(event)">
+  <div class="modal-page">
+    <button class="modal-close" onclick="closeModal()">✕ Fechar</button>
+    <p class="modal-label" id="modal-label"></p>
+    <h2 class="modal-title" id="modal-title"></h2>
+    <img class="modal-img" id="modal-img" alt=""/>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<script>
+  const SECTIONS = {
+    contatos:  { label: 'Contatos',           mark: 'Aliado'    },
+    itens:     { label: 'Itens',              mark: 'Artefato'  },
+    refugios:  { label: 'Refúgios',           mark: 'Local'     },
+    bestiario: { label: 'Bestiário',          mark: 'Criatura'  },
+  };
+
+  let DATA = {};
+  let currentSection = 'contatos';
+
+  const esc = s => String(s||'')
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+
+  // ── RENDER SECTION ──
+  function renderSection(key) {
+    currentSection = key;
+    const cfg = SECTIONS[key];
+    const items = DATA[key] || [];
+
+    const rows = items.length
+      ? items.map((t, i) => `
+          <div class="entry" onclick="openEntry('${key}',${i})">
+            <div class="entry-thumb">
+              ${t.image
+                ? `<img src="${esc(t.image)}" alt="${esc(t.title)}"/>`
+                : `<span class="entry-thumb-empty">sem<br>imagem</span>`}
+            </div>
+            <div class="entry-info">
+              <p class="entry-title">${esc(t.title)}</p>
+              <p class="entry-preview">${esc((t.desc||'').slice(0,90))}${(t.desc||'').length>90?'…':''}</p>
+            </div>
+            <span class="entry-mark">${cfg.mark}</span>
+          </div>`).join('')
+      : `<p class="empty-note">Nenhum registro nesta seção.</p>`;
+
+    document.getElementById('content').innerHTML = `
+      <div class="section active">
+        <div class="section-heading">
+          <h2>${cfg.label}</h2>
+          <span class="count">${items.length} ${items.length===1?'entrada':'entradas'}</span>
+        </div>
+        <div class="entries">${rows}</div>
+      </div>`;
+  }
+
+  // ── TABS ──
+  document.getElementById('nav-tabs').addEventListener('click', e => {
+    const btn = e.target.closest('.tab-btn');
+    if (!btn) return;
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderSection(btn.dataset.section);
+  });
+
+  // ── MODAL ──
+  function openEntry(key, i) {
+    const t = DATA[key][i];
+    const cfg = SECTIONS[key];
+    document.getElementById('modal-label').textContent = cfg.mark + ' · ' + cfg.label;
+    document.getElementById('modal-title').textContent = t.title;
+    document.getElementById('modal-body').textContent = t.desc || '(sem anotações)';
+    const img = document.getElementById('modal-img');
+    if (t.image) { img.src = t.image; img.style.display = 'block'; }
+    else { img.style.display = 'none'; }
+    document.getElementById('modal').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    document.getElementById('modal').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+  function closeIfOverlay(e) {
+    if (e.target === document.getElementById('modal')) closeModal();
+  }
+  document.addEventListener('keydown', e => { if (e.key==='Escape') closeModal(); });
+
+  // ── LOAD DATA ──
+  fetch('data.json')
+    .then(r => { if (!r.ok) throw 0; return r.json(); })
+    .then(data => {
+      DATA = data;
+      renderSection('contatos');
+    })
+    .catch(() => {
+      document.getElementById('content').innerHTML =
+        `<p class="loading-note">Não foi possível abrir <strong>data.json</strong>.<br>Verifique se o arquivo está na mesma pasta.</p>`;
+    });
+</script>
+</body>
+</html>

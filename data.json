@@ -1,0 +1,30 @@
+{
+  "contatos": [
+    {
+      "title": "Alexander Parker",
+      "desc": "Traficante de armas. É conhecido também como Sr Ninguém. Vende armas para Argyll com desconto de 10%",
+      "image": ""
+    },
+    
+  ],
+  "itens": [
+    {
+      "title": "Amuleto de Proteção (Ferro Frio)",
+      "desc": "Um pequeno medalhão feito de ferro frio, preso a uma corrente simples e marcado com símbolos de proteção riscados à mão. 
+Mantém ele sempre por baixo da roupa durante caçadas. Não que torna ele imune à magia, mas pode enfraquecer ou desestabilizar feitiços próximos, oferecendo o mínimo de segurança. Pode entrar e sair de círculos de ritual sem sofrer danos, e também pode enfraquecer feitiços passivos ou defensivos, mas não afeta os de ataque direto",
+      "image": ""
+    }
+  ],
+  "refugios": [
+    {
+
+    }
+  ],
+  "bestiario": [
+    {
+      "title": "Sombra Errante",
+      "desc":"",
+      "image": ""
+    }
+  ]
+}
